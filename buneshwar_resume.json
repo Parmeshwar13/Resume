@@ -1,0 +1,108 @@
+
+
+{
+  "personal_info": {
+    "name": "Parmeshwar Ankush Narwate",
+    "email": "parmeshwar.narwate1@gmail.com",
+    "phone": "91-9209611617",
+    "location": "Pune, India",
+    "linkedin": "https://www.linkedin.com/in/parmeshwar-narwate-11ba83194",
+    "github": "https://github.com/parmeshwar13",
+    "title": "Python/Django Backend Engineer"
+  },
+
+  "summary": "Results-driven Python Backend Engineer with 2.5+ years of experience building scalable systems across HRMS, Workforce Management, and Document Management domains. Skilled in developing high-performance REST APIs using Django, DRF, FastAPI, PostgreSQL, Redis, Celery, and APScheduler. Strong expertise in JWT authentication, RBAC permissions, database optimization, background task automation, and SMTP-based communication workflows. Proven ability to deliver reliable backend architectures, collaborate with cross-functional teams, and improve operational efficiency through clean design and optimized data processing.",
+
+  "experience": [
+    {
+      "title": "Software Developer (Python/Django/FastAPI)",
+      "company": "Metamind Systems",
+      "location": "Pune, India",
+      "duration": "07/2023 - Present",
+      "is_current": true,
+      "highlights": [
+        "Developed backend features for HRMS, Workforce Management, and DMS systems.",
+        "Built REST APIs using Django REST Framework, FastAPI, PostgreSQL, and SQLAlchemy.",
+        "Implemented JWT authentication, RBAC, Redis caching, and Celery-based background tasks.",
+        "Scheduled cron jobs using APScheduler for automated daily attendance processing, reminders, and cleanup tasks.",
+        "Worked with Ubuntu for environment setup, service management, permissions, virtual environments, and log monitoring.",
+        "Integrated SMTP services (Gmail SMTP & company SMTP settings) for automated emails, bulk upload reports, and workflow notifications.",
+        "Improved database efficiency through advanced ORM optimizations, indexing strategies, and query tuning.",
+        "Implemented secure communication between internal services and third-party APIs.",
+        "Collaborated with frontend and mobile teams for API integration, testing, and performance improvements."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "HRMS & Workforce Management System",
+      "description": "End-to-end backend for attendance, leaves, shifts, tasks, appraisals, and announcements.",
+      "technologies": [
+        "Python", "Django", "DRF", "FastAPI",
+        "PostgreSQL", "SQLAlchemy",
+        "Redis", "RabbitMQ", "Celery",
+        "Ubuntu", "Nginx", "Gunicorn",
+        "SSE", "JWT", "Git"
+      ],
+      "highlights": [
+        "Developed attendance system with overlapping date filtering, late-mark logic, and monthly analytics APIs.",
+        "Built bulk user upload engine with skipped-row validation, detailed error logs, and summary email notifications.",
+        "Created nested task management with parent-child hierarchy, ORM-based progress calculation, and review workflow.",
+        "Built announcement broadcasting for companies, branches, groups, and user-specific messages.",
+        "Implemented SSE-based real-time notifications for attendance alerts, approvals, deadlines, and workflow events.",
+        "Implemented RBAC permissions for HR, Admin, Manager, and Employee roles."
+      ]
+    },
+
+    {
+      "name": "Document Management System (DMS)",
+      "description": "Document handling system with storage, indexing, extraction, and automated workflows.",
+      "technologies": [
+        "Python", "Django", "DRF",
+        "PostgreSQL",
+        "OpenCV",
+        "Redis", "Celery"
+      ],
+      "highlights": [
+        "Designed document storage and retrieval system with efficient folder and object handling.",
+        "Integrated OpenCV for document scanning, text extraction, and automated workflow triggers.",
+        "Implemented Celery background jobs for processing large document batches.",
+        "Created secure access control for documents based on roles and organization structure."
+      ]
+    },
+
+    {
+      "name": "Task & Review Management",
+      "description": "Nested task structure with automated progress logic and review cycles.",
+      "technologies": ["Python", "Django", "DRF"],
+      "highlights": [
+        "Developed parent-child task progress calculation using ORM and optimized queries.",
+        "Built review workflows including approvals, remarks, and notifications.",
+        "Integrated real-time status updates using SSE."
+      ]
+    }
+  ],
+
+  "skills": {
+    "Backend": ["Python", "Django", "DRF", "FastAPI", "SQLAlchemy"],
+    "Databases": ["PostgreSQL", "ClickHouse", "SQLite"],
+    "Messaging & Caching": ["Redis", "RabbitMQ", "Celery"],
+    "DevOps & Deployment": ["Ubuntu", "Nginx", "Gunicorn", "Hostinger", "CI/CD Basics"],
+    "Version Control": ["Git", "GitHub"],
+    "Other Tools & Concepts": ["SSE", "JWT Authentication", "RBAC", "REST API Design"],
+    "Frontend (Basic)": ["HTML", "CSS", "JavaScript", "React (Basic)"]
+  },
+
+  "education": [
+    {
+      "degree": "Bachelor of Engineering",
+      "institution": "Savitribai Phule Pune University",
+      "location": "Pune, India",
+      "year": "2016 - 2020"
+    }
+  ],
+
+  "languages": ["English", "Hindi", "Marathi"],
+  "last_updated": "2025-11-20"
+}

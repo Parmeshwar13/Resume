@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Template Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .template-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .template-preview {
+            height: 300px;
+            background: linear-gradient(45deg, #f0f2f5, #e1e8ed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .template-preview::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+        }
+        
+        .preview-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .preview-icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+        
+        .template-info {
+            padding: 25px;
+        }
+        
+        .template-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .template-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .template-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        
+        .template-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 2px solid #dee2e6;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .features-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .modern-preview {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .minimal-preview {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .creative-preview {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+        
+        .sidebar-preview {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .timeline-preview {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .grid-preview {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        @media (max-width: 768px) {
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .template-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Resume Template Gallery</h1>
+            <p>Choose from multiple professional resume layouts - View, Edit, and Customize</p>
+        </div>
+        
+        <div class="templates-grid">
+            <!-- Modern Template -->
+            <div class="template-card">
+                <div class="template-preview modern-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">🌟</div>
+                        <div style="color: white; font-weight: 600;">Modern Design</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Modern Template</h3>
+                    <p class="template-description">
+                        Colorful gradient design with modern styling. Perfect for tech companies and creative roles.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">Gradient Design</span>
+                        <span class="feature-tag">Tech-Friendly</span>
+                        <span class="feature-tag">Eye-Catching</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/modern" class="btn btn-primary">View Template</a>
+                        <a href="/editor/modern" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Minimal Template -->
+            <div class="template-card">
+                <div class="template-preview minimal-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">📄</div>
+                        <div style="color: #333; font-weight: 600;">Clean & Simple</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Minimal Template</h3>
+                    <p class="template-description">
+                        Clean, ATS-friendly black and white design. Perfect for traditional companies and government jobs.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">ATS-Friendly</span>
+                        <span class="feature-tag">Professional</span>
+                        <span class="feature-tag">Print-Ready</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/minimal" class="btn btn-primary">View Template</a>
+                        <a href="/editor/minimal" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Creative Template -->
+            <div class="template-card">
+                <div class="template-preview creative-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">🎨</div>
+                        <div style="color: white; font-weight: 600;">Creative Layout</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Creative Template</h3>
+                    <p class="template-description">
+                        Two-column sidebar design with modern elements. Great for design and creative industries.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">Two-Column</span>
+                        <span class="feature-tag">Creative</span>
+                        <span class="feature-tag">Portfolio-Style</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/creative" class="btn btn-primary">View Template</a>
+                        <a href="/editor/creative" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar Template -->
+            <div class="template-card">
+                <div class="template-preview sidebar-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">📊</div>
+                        <div style="color: white; font-weight: 600;">Sidebar Layout</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Sidebar Template</h3>
+                    <p class="template-description">
+                        Professional sidebar layout with skills and contact info on the side. Perfect for experienced professionals.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">Sidebar Design</span>
+                        <span class="feature-tag">Professional</span>
+                        <span class="feature-tag">Organized</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/sidebar" class="btn btn-primary">View Template</a>
+                        <a href="/editor/sidebar" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Template -->
+            <div class="template-card">
+                <div class="template-preview timeline-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">⏰</div>
+                        <div style="color: white; font-weight: 600;">Timeline Design</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Timeline Template</h3>
+                    <p class="template-description">
+                        Timeline-based layout showing career progression chronologically. Great for showcasing growth.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">Timeline</span>
+                        <span class="feature-tag">Career Focus</span>
+                        <span class="feature-tag">Progressive</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/timeline" class="btn btn-primary">View Template</a>
+                        <a href="/editor/timeline" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid Template -->
+            <div class="template-card">
+                <div class="template-preview grid-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">⚡</div>
+                        <div style="color: white; font-weight: 600;">Grid Layout</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Grid Template</h3>
+                    <p class="template-description">
+                        Modern grid-based layout with cards and sections. Perfect for showcasing diverse skills and projects.
+                    </p>
+                    <div class="template-features">
+                        <span class="feature-tag">Grid Layout</span>
+                        <span class="feature-tag">Card-Based</span>
+                        <span class="feature-tag">Modern</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/grid" class="btn btn-primary">View Template</a>
+                        <a href="/editor/grid" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HR Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">📄</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">HR READY</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">HR Template</h3>
+                    <p class="template-description">Clean, professional template perfect for sending to HR departments. ATS-friendly with traditional layout.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">ATS-Friendly</span>
+                        <span class="feature-tag">HR-Ready</span>
+                        <span class="feature-tag">Print-Optimized</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/hr" class="btn btn-primary">View Template</a>
+                        <a href="/editor/hr" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Split Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">📋</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">SPLIT LAYOUT</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Split Template</h3>
+                    <p class="template-description">A4 size half-split layout with personal info on left and experience on right. Perfect for print and digital use.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">A4 Size</span>
+                        <span class="feature-tag">Split Layout</span>
+                        <span class="feature-tag">Print-Ready</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/split" class="btn btn-primary">View Template</a>
+                        <a href="/editor/split" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Split ATS Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">🤖</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">ATS FRIENDLY</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Split ATS Template</h3>
+                    <p class="template-description">Ultra-clean, ATS-optimized split layout with zero colors, simple formatting, and 95%+ ATS compatibility.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">95%+ ATS</span>
+                        <span class="feature-tag">No Colors</span>
+                        <span class="feature-tag">HR Ready</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/split-ats" class="btn btn-primary">View Template</a>
+                        <a href="/editor/split-ats" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">✨</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">PROFESSIONAL</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Professional Template</h3>
+                    <p class="template-description">Ultra-modern two-column design with gradient backgrounds, skill badges, timeline experience, and interactive hover effects.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">Modern UI</span>
+                        <span class="feature-tag">Interactive</span>
+                        <span class="feature-tag">Skill Badges</span>
+                        <span class="feature-tag">Timeline</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/professional" class="btn btn-primary">View Template</a>
+                        <a href="/editor/professional" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Backend Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">⚡</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">BACKEND ENGINEER</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Backend Engineer Template</h3>
+                    <p class="template-description">Dark theme template designed specifically for backend engineers with system architecture focus, performance metrics, and AI integration highlights.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">Dark Theme</span>
+                        <span class="feature-tag">System Focus</span>
+                        <span class="feature-tag">Performance</span>
+                        <span class="feature-tag">AI Ready</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/backend" class="btn btn-primary">View Template</a>
+                        <a href="/editor/backend" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Terminal Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">💻</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">TERMINAL LIFE</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Terminal Life Resume</h3>
+                    <p class="template-description">Full terminal experience with command-line interface, Matrix rain effect, ASCII art, and hacker-style design representing a developer's life in the terminal.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">Terminal UI</span>
+                        <span class="feature-tag">Matrix Effect</span>
+                        <span class="feature-tag">ASCII Art</span>
+                        <span class="feature-tag">Hacker Style</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/terminal" class="btn btn-primary">View Template</a>
+                        <a href="/editor/terminal" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ATS Optimized Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">🤖</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">ATS OPTIMIZED</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">ATS Optimized Resume</h3>
+                    <p class="template-description">Ultra-compact resume specifically designed for Applicant Tracking Systems (ATS) and HR software. Maximum compatibility with automated screening systems and fits perfectly on one page.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">ATS Compatible</span>
+                        <span class="feature-tag">One Page</span>
+                        <span class="feature-tag">HR Optimized</span>
+                        <span class="feature-tag">System Readable</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/ats" class="btn btn-primary">View Template</a>
+                        <a href="/editor/ats" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced CV Template -->
+            <div class="template-card">
+                <div class="template-preview">
+                    <div class="preview-content">
+                        <div class="preview-icon">✨</div>
+                        <div style="font-size: 18px; font-weight: 600; color: #333;">ENHANCED CV</div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3 class="template-title">Enhanced CV Template</h3>
+                    <p class="template-description">Professional Enhancv-style resume with modern two-column layout, Roboto typography, interactive skill tags, and excellent visual hierarchy. Perfect for senior professionals and leadership roles.</p>
+                    <div class="template-features">
+                        <span class="feature-tag">Two Column</span>
+                        <span class="feature-tag">Modern Design</span>
+                        <span class="feature-tag">Interactive Skills</span>
+                        <span class="feature-tag">Professional</span>
+                    </div>
+                    <div class="template-actions">
+                        <a href="/template/enhanced" class="btn btn-primary">View Template</a>
+                        <a href="/editor/enhanced" class="btn btn-secondary">Edit Template</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-section">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">✨ Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">👁️</div>
+                    <h3 class="feature-title">Live Preview</h3>
+                    <p>See your changes instantly as you edit</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✏️</div>
+                    <h3 class="feature-title">Easy Editing</h3>
+                    <p>Simple forms to update your resume content</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Responsive</h3>
+                    <p>All templates work perfectly on mobile devices</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Multiple Styles</h3>
+                    <p>Choose from 11 different professional templates</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

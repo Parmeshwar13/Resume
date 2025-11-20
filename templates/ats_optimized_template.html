@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - ATS Optimized Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            line-height: 1.2;
+            color: #000000;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.3in;
+            background: #ffffff;
+        }
+        
+        .back-link {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: #000;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 10px;
+            z-index: 1000;
+        }
+        
+        .download-pdf {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #000;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 10px;
+            z-index: 1000;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* ATS-Friendly Header */
+        .header {
+            text-align: center;
+            margin-bottom: 0.15in;
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.05in;
+        }
+        
+        .name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 0.02in;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .title {
+            font-size: 12px;
+            margin-bottom: 0.05in;
+            font-weight: normal;
+        }
+        
+        .contact-info {
+            font-size: 10px;
+            line-height: 1.1;
+        }
+        
+        .contact-info a {
+            color: #000;
+            text-decoration: none;
+        }
+        
+        /* ATS-Friendly Sections */
+        .section {
+            margin-bottom: 0.1in;
+            break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 0.05in;
+            text-transform: uppercase;
+            color: #000;
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.01in;
+        }
+        
+        .summary {
+            text-align: left;
+            margin-bottom: 0.05in;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+        
+        /* Experience Section - ATS Optimized */
+        .experience-item {
+            margin-bottom: 0.08in;
+            break-inside: avoid;
+        }
+        
+        .job-header {
+            margin-bottom: 0.02in;
+        }
+        
+        .job-title {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 0.01in;
+        }
+        
+        .company-name {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 0.01in;
+        }
+        
+        .duration {
+            font-size: 10px;
+            margin-bottom: 0.01in;
+        }
+        
+        .location {
+            font-size: 10px;
+            margin-bottom: 0.02in;
+        }
+        
+        .highlights {
+            margin-left: 0.15in;
+            margin-top: 0.02in;
+        }
+        
+        .highlights li {
+            margin-bottom: 0.01in;
+            font-size: 10px;
+            line-height: 1.15;
+        }
+        
+        /* Skills Section - ATS Friendly */
+        .skills-section {
+            margin-bottom: 0.05in;
+        }
+        
+        .skill-list {
+            font-size: 10px;
+            line-height: 1.3;
+            text-align: left;
+        }
+        
+        /* Education - ATS Optimized */
+        .education-item {
+            margin-bottom: 0.05in;
+            break-inside: avoid;
+        }
+        
+        .degree {
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .institution {
+            font-size: 10px;
+            margin: 0.01in 0;
+        }
+        
+        .year {
+            font-size: 10px;
+        }
+        
+        /* Projects - ATS Friendly */
+        .project-item {
+            margin-bottom: 0.05in;
+            break-inside: avoid;
+        }
+        
+        .project-name {
+            font-weight: bold;
+            font-size: 10px;
+            display: inline;
+        }
+        
+        .project-description {
+            font-size: 10px;
+            display: inline;
+            margin-left: 0.02in;
+        }
+        
+        /* Print Optimization for ATS */
+        @media print {
+            @page {
+                margin: 0.3in;
+                size: letter;
+            }
+            
+            body {
+                font-size: 10px;
+                line-height: 1.1;
+                margin: 0;
+                padding: 0;
+                max-width: none;
+            }
+            
+            .back-link, .download-pdf {
+                display: none;
+            }
+            
+            .header {
+                margin-bottom: 0.1in;
+                padding-bottom: 0.03in;
+            }
+            
+            .name {
+                font-size: 14px;
+                margin-bottom: 0.01in;
+            }
+            
+            .title {
+                font-size: 11px;
+                margin-bottom: 0.03in;
+            }
+            
+            .contact-info {
+                font-size: 9px;
+            }
+            
+            .section {
+                margin-bottom: 0.06in;
+                break-inside: avoid;
+            }
+            
+            .section-title {
+                font-size: 11px;
+                margin-bottom: 0.03in;
+                padding-bottom: 0.005in;
+            }
+            
+            .summary {
+                font-size: 9px;
+                margin-bottom: 0.03in;
+                line-height: 1.1;
+            }
+            
+            .experience-item {
+                margin-bottom: 0.05in;
+                break-inside: avoid;
+            }
+            
+            .job-title, .company-name {
+                font-size: 10px;
+                margin-bottom: 0.005in;
+            }
+            
+            .duration, .location {
+                font-size: 9px;
+                margin-bottom: 0.005in;
+            }
+            
+            .highlights {
+                margin-left: 0.12in;
+                margin-top: 0.01in;
+            }
+            
+            .highlights li {
+                font-size: 9px;
+                margin-bottom: 0.005in;
+                line-height: 1.05;
+            }
+            
+            .skills-section {
+                margin-bottom: 0.03in;
+            }
+            
+            .skill-list {
+                font-size: 9px;
+                line-height: 1.2;
+            }
+            
+            .education-item, .project-item {
+                margin-bottom: 0.03in;
+                break-inside: avoid;
+            }
+            
+            .degree {
+                font-size: 10px;
+            }
+            
+            .institution, .year, .project-name, .project-description {
+                font-size: 9px;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadPDF() {
+            const printBtn = document.querySelector('.download-pdf');
+            const backBtn = document.querySelector('.back-link');
+            
+            if (printBtn) printBtn.style.display = 'none';
+            if (backBtn) backBtn.style.display = 'none';
+            
+            const loadingMsg = document.createElement('div');
+            loadingMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;color:white;padding:15px;border-radius:5px;z-index:9999;font-size:14px;text-align:center;';
+            loadingMsg.innerHTML = '📋 Generating ATS-Optimized PDF...<br><small>Maximizing compatibility with HR systems</small>';
+            document.body.appendChild(loadingMsg);
+            
+            const element = document.body;
+            const opt = {
+                margin: 0.3,
+                filename: '{{ data.personal_info.name.replace(" ", "_") }}_ATS_Optimized_Resume.pdf',
+                image: { type: 'jpeg', quality: 1.0 },
+                html2canvas: { 
+                    scale: 3,
+                    useCORS: true,
+                    letterRendering: true,
+                    allowTaint: false,
+                    backgroundColor: '#ffffff'
+                },
+                jsPDF: { 
+                    unit: 'in', 
+                    format: 'letter', 
+                    orientation: 'portrait' 
+                }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                loadingMsg.remove();
+                if (printBtn) printBtn.style.display = 'block';
+                if (backBtn) backBtn.style.display = 'block';
+                
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#16a34a;color:white;padding:10px 15px;border-radius:5px;z-index:9999;font-size:12px;';
+                successMsg.innerHTML = '✅ ATS-Optimized Resume Downloaded!';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => successMsg.remove(), 3000);
+            });
+        }
+        
+        window.addEventListener('beforeprint', function() {
+            document.title = '{{ data.personal_info.name }} - ATS Resume';
+        });
+    </script>
+</head>
+<body>
+    <a href="/" class="back-link">← Back</a>
+    <button onclick="downloadPDF()" class="download-pdf">📋 Download ATS PDF</button>
+    
+    <div class="header">
+        <h1 class="name">{{ data.personal_info.name }}</h1>
+        <div class="title">{{ data.personal_info.title }}</div>
+        <div class="contact-info">
+            Email: {{ data.personal_info.email }}<br>
+            Phone: {{ data.personal_info.phone }}<br>
+            Location: {{ data.personal_info.location }}<br>
+            {% if data.personal_info.linkedin %}LinkedIn: <a href="{{ data.personal_info.linkedin }}" target="_blank">{{ data.personal_info.linkedin }}</a><br>{% endif %}
+            {% if data.personal_info.github %}GitHub: <a href="{{ data.personal_info.github }}" target="_blank">{{ data.personal_info.github }}</a>{% endif %}
+        </div>
+    </div>
+    
+    {% if data.summary %}
+    <div class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary">{{ data.summary }}</p>
+    </div>
+    {% endif %}
+    
+    {% if data.skills %}
+    <div class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-section">
+            {% set all_skills = [] %}
+            {% for category, skill_list in data.skills.items() %}
+                {% for skill in skill_list %}
+                    {% set _ = all_skills.append(skill) %}
+                {% endfor %}
+            {% endfor %}
+            <div class="skill-list">{{ all_skills | join(', ') }}</div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if data.experience %}
+    <div class="section">
+        <h2 class="section-title">Professional Experience</h2>
+        {% for exp in data.experience %}
+        <div class="experience-item">
+            <div class="job-header">
+                <div class="job-title">{{ exp.title }}</div>
+                <div class="company-name">{{ exp.company }}</div>
+                <div class="duration">{{ exp.duration }}</div>
+                <div class="location">{{ exp.location }}</div>
+            </div>
+            {% if exp.highlights %}
+            <ul class="highlights">
+                {% for highlight in exp.highlights %}
+                <li>{{ highlight }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if data.education %}
+    <div class="section">
+        <h2 class="section-title">Education</h2>
+        {% for edu in data.education %}
+        <div class="education-item">
+            <div class="degree">{{ edu.degree }}</div>
+            <div class="institution">{{ edu.institution }}</div>
+            <div class="year">{{ edu.year }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if data.projects %}
+    <div class="section">
+        <h2 class="section-title">Key Projects</h2>
+        {% for project in data.projects %}
+        <div class="project-item">
+            <span class="project-name">{{ project.name }}:</span>
+            <span class="project-description">{{ project.description }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>

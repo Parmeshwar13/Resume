@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - Professional Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fb;
+            color: #222;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #007acc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 122, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 204, 0.4);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .resume-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 35% 65%;
+            min-height: 100vh;
+        }
+
+        /* ===== LEFT COLUMN ===== */
+        .left-column {
+            background: linear-gradient(135deg, #007acc 0%, #0056b3 100%);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .left-column::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="20" cy="80" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .name {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            font-size: 1.3em;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            width: 20px;
+            margin-right: 15px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        .left-section {
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .left-section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-summary {
+            font-size: 0.95em;
+            line-height: 1.7;
+            opacity: 0.95;
+            text-align: justify;
+        }
+
+        /* ===== SKILL BADGES ===== */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Glassy look for all skills */
+        .skill-frontend, .skill-backend, .skill-database, .skill-tools, .skill-cloud { 
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-item, .language-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .education-degree {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .education-school {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .education-year {
+            opacity: 0.8;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .language-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .language-level {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        /* ===== RIGHT COLUMN ===== */
+        .right-column {
+            padding: 40px;
+            background: white;
+        }
+
+        .download-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: #007acc;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 122, 204, 0.3);
+        }
+
+        .download-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 204, 0.4);
+        }
+
+        .right-section {
+            margin-bottom: 40px;
+        }
+
+        .right-section-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #007acc;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .right-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #007acc, #0056b3);
+            border-radius: 2px;
+        }
+
+        /* ===== EXPERIENCE TIMELINE ===== */
+        .experience-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #007acc, #e0e0e0);
+        }
+
+        .experience-item {
+            position: relative;
+            background: #f8f9fb;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #007acc;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background: #007acc;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #007acc;
+        }
+
+        .job-header {
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .job-company {
+            font-size: 1.1em;
+            color: #007acc;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .job-duration {
+            color: #666;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+        }
+
+        .job-duration i {
+            margin-right: 8px;
+        }
+
+        .job-highlights {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .job-highlights li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .job-highlights li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #007acc;
+            font-size: 0.8em;
+            top: 2px;
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #f8f9fb;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid #007acc;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: #e3f2fd;
+            color: #007acc;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+            border: 1px solid rgba(0, 122, 204, 0.2);
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                font-size: 12px;
+            }
+
+            .back-link,
+            .download-btn {
+                display: none;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: none;
+                margin: 0;
+                min-height: auto;
+                display: block;
+            }
+
+            .left-column,
+            .right-column {
+                padding: 20px;
+            }
+
+            .left-column {
+                background: #007acc !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+
+            .experience-item {
+                page-break-inside: avoid;
+            }
+
+            .project-card {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .resume-container {
+                grid-template-columns: 1fr;
+                border-radius: 10px;
+            }
+
+            .left-column {
+                padding: 30px 20px;
+            }
+
+            .right-column {
+                padding: 30px 20px;
+            }
+
+            .download-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .name {
+                font-size: 1.8em;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Gallery</a>
+
+    <div class="resume-container">
+        <!-- ===== LEFT COLUMN ===== -->
+        <aside class="left-column">
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-photo">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1 class="name">{{ data.personal_info.name }}</h1>
+                <p class="title">{{ data.personal_info.title }}</p>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ data.personal_info.email }}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ data.personal_info.phone }}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>{{ data.personal_info.location }}</span>
+                </div>
+                {% if data.personal_info.linkedin %}
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="{{ data.personal_info.linkedin }}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a>
+                </div>
+                {% endif %}
+                {% if data.personal_info.github %}
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="{{ data.personal_info.github }}" target="_blank" style="color: inherit; text-decoration: none;">GitHub</a>
+                </div>
+                {% endif %}
+            </div>
+
+
+
+            <!-- Skills -->
+            {% if data.skills %}
+            <div class="left-section">
+                <h2 class="left-section-title"><i class="fas fa-code"></i> Skills</h2>
+                <div class="skills-container">
+                    {% set all_skills = [] %}
+                    {% for category, skill_list in data.skills.items() %}
+                        {% for skill in skill_list %}
+                            {% set _ = all_skills.append(skill) %}
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    {% for skill in all_skills %}
+                        <span class="skill-badge skill-tools">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Education -->
+            {% if data.education %}
+            <div class="left-section">
+                <h2 class="left-section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                {% for edu in data.education %}
+                <div class="education-item">
+                    <div class="education-degree">{{ edu.degree }}</div>
+                    <div class="education-school">{{ edu.institution }}</div>
+                    <div class="education-year">{{ edu.year }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Languages -->
+            <div class="left-section">
+                <h2 class="left-section-title"><i class="fas fa-language"></i> Languages</h2>
+                <div class="language-item">
+                    <div class="language-name">English</div>
+                    <div class="language-level">Fluent</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">Hindi</div>
+                    <div class="language-level">Native</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">Marathi</div>
+                    <div class="language-level">Native</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== RIGHT COLUMN ===== -->
+        <main class="right-column">
+            <a href="#" class="download-btn">
+                <i class="fas fa-download"></i> Download PDF
+            </a>
+
+            <!-- Professional Summary -->
+            {% if data.summary %}
+            <section class="right-section">
+                <h2 class="right-section-title"><i class="fas fa-user-circle"></i> Professional Summary</h2>
+                <p class="profile-summary">{{ data.summary }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Work Experience -->
+            {% if data.experience %}
+            <section class="right-section">
+                <h2 class="right-section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+                <div class="experience-timeline">
+                    {% for exp in data.experience %}
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <h3 class="job-title">{{ exp.title }}</h3>
+                            <div class="job-company">{{ exp.company }}</div>
+                            <div class="job-duration">
+                                <i class="fas fa-calendar-alt"></i>
+                                {{ exp.duration }} | {{ exp.location }}
+                            </div>
+                        </div>
+                        {% if exp.highlights %}
+                        <ul class="job-highlights">
+                            {% for highlight in exp.highlights %}
+                            <li>{{ highlight }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Projects -->
+            {% if data.projects %}
+            <section class="right-section">
+                <h2 class="right-section-title"><i class="fas fa-rocket"></i> Featured Projects</h2>
+                <div class="projects-grid">
+                    {% for project in data.projects %}
+                    <div class="project-card">
+                        <h3 class="project-name">{{ project.name }}</h3>
+                        <p class="project-description">{{ project.description }}</p>
+                        {% if project.technologies %}
+                        <div class="project-technologies">
+                            {% for tech in project.technologies %}
+                            <span class="tech-tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Achievements -->
+            {% if data.education and data.education[0].achievements %}
+            <section class="right-section">
+                <h2 class="right-section-title"><i class="fas fa-trophy"></i> Key Achievements</h2>
+                <div class="projects-grid">
+                    {% for achievement in data.education[0].achievements %}
+                    <div class="project-card">
+                        <h3 class="project-name">Research Publication</h3>
+                        <p class="project-description">{{ achievement }}</p>
+                        <div class="project-technologies">
+                            <span class="tech-tag">Research</span>
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Data Science</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

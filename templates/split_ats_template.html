@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - ATS Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+            font-size: 11pt;
+        }
+        
+        .resume-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20mm;
+            display: flex;
+        }
+        
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #000000;
+            color: #ffffff;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        /* LEFT SIDE */
+        .left-side {
+            width: 35%;
+            padding-right: 20px;
+            border-right: 1px solid #000000;
+        }
+        
+        /* RIGHT SIDE */
+        .right-side {
+            width: 65%;
+            padding-left: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #000000;
+        }
+        
+        .name {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .title {
+            font-size: 12pt;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            font-size: 10pt;
+            color: #000000;
+        }
+        
+        .contact-info div {
+            margin-bottom: 3px;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 3px;
+        }
+        
+        /* Skills */
+        .skills-container {
+            margin-bottom: 15px;
+        }
+        
+        .skill-item {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 4px 8px;
+            margin: 2px 4px 2px 0;
+            border: 1px solid #000000;
+            font-size: 9pt;
+            font-weight: normal;
+        }
+        
+        /* Experience */
+        .experience-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #cccccc;
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .job-header {
+            margin-bottom: 8px;
+        }
+        
+        .job-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 3px;
+        }
+        
+        .company-name {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 3px;
+        }
+        
+        .job-duration {
+            font-size: 10pt;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        
+        .job-highlights {
+            list-style: none;
+            margin-top: 8px;
+        }
+        
+        .job-highlights li {
+            padding: 2px 0;
+            padding-left: 10px;
+            position: relative;
+            color: #000000;
+            font-size: 10pt;
+            line-height: 1.4;
+        }
+        
+        .job-highlights li::before {
+            content: "•";
+            color: #000000;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Education */
+        .education-item {
+            margin-bottom: 15px;
+        }
+        
+        .degree {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 3px;
+        }
+        
+        .institution {
+            font-size: 10pt;
+            color: #000000;
+            margin-bottom: 3px;
+        }
+        
+        .education-duration {
+            font-size: 10pt;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        
+        /* Projects */
+        .project-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #cccccc;
+        }
+        
+        .project-item:last-child {
+            border-bottom: none;
+        }
+        
+        .project-name {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 3px;
+        }
+        
+        .project-description {
+            font-size: 10pt;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        
+        .project-tech {
+            font-size: 9pt;
+            color: #000000;
+            font-style: italic;
+        }
+        
+        /* Summary */
+        .summary {
+            font-size: 10pt;
+            color: #000000;
+            line-height: 1.4;
+            text-align: justify;
+        }
+        
+        /* Languages */
+        .languages-list {
+            font-size: 10pt;
+            color: #000000;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                font-size: 10pt;
+            }
+            
+            .back-link {
+                display: none;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">← Back to Templates</a>
+    
+    <div class="resume-container">
+        <!-- LEFT SIDE -->
+        <div class="left-side">
+            <!-- Header -->
+            <div class="header">
+                <div class="name">{{ data.personal_info.name }}</div>
+                <div class="title">{{ data.personal_info.title }}</div>
+                <div class="contact-info">
+                    <div>{{ data.personal_info.email }}</div>
+                    <div>{{ data.personal_info.phone }}</div>
+                    <div>{{ data.personal_info.location }}</div>
+                    <div>{{ data.personal_info.linkedin }}</div>
+                    <div>{{ data.personal_info.github }}</div>
+                </div>
+            </div>
+            
+            <!-- Skills -->
+            <div class="section">
+                <div class="section-title">SKILLS</div>
+                <div class="skills-container">
+                    {% set all_skills = [] %}
+                    {% for category, skills in data.skills.items() %}
+                        {% for skill in skills %}
+                            {% set _ = all_skills.append(skill) %}
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    {% for skill in all_skills %}
+                        <span class="skill-item">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Education -->
+            <div class="section">
+                <div class="section-title">EDUCATION</div>
+                {% for edu in data.education %}
+                <div class="education-item">
+                    <div class="degree">{{ edu.degree }}</div>
+                    <div class="institution">{{ edu.institution }}</div>
+                    <div class="education-duration">{{ edu.year }}</div>
+                    {% if edu.achievements %}
+                        <ul style="margin-top: 5px; font-size: 9pt;">
+                        {% for achievement in edu.achievements %}
+                            <li>{{ achievement }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Languages -->
+            <div class="section">
+                <div class="section-title">LANGUAGES</div>
+                <div class="languages-list">
+                    {{ data.languages | join(', ') }}
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT SIDE -->
+        <div class="right-side">
+            <!-- Summary -->
+            <div class="section">
+                <div class="section-title">PROFESSIONAL SUMMARY</div>
+                <div class="summary">{{ data.summary }}</div>
+            </div>
+            
+            <!-- Experience -->
+            <div class="section">
+                <div class="section-title">PROFESSIONAL EXPERIENCE</div>
+                {% for exp in data.experience %}
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div class="job-title">{{ exp.title }}</div>
+                        <div class="company-name">{{ exp.company }}</div>
+                        <div class="job-duration">{{ exp.duration }} | {{ exp.location }}</div>
+                    </div>
+                    <ul class="job-highlights">
+                    {% for highlight in exp.highlights %}
+                        <li>{{ highlight }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Projects -->
+            {% if data.projects %}
+            <div class="section">
+                <div class="section-title">KEY PROJECTS</div>
+                {% for project in data.projects %}
+                <div class="project-item">
+                    <div class="project-name">{{ project.name }}</div>
+                    <div class="project-description">{{ project.description }}</div>
+                    <div class="project-tech">Technologies: {{ project.technologies | join(', ') }}</div>
+                    {% if project.highlights %}
+                        <ul style="margin-top: 5px; font-size: 9pt;">
+                        {% for highlight in project.highlights %}
+                            <li>{{ highlight }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

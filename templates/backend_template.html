@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - Backend Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+        
+        @media print {
+            @page {
+                margin: 0.5in;
+                size: A4;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12px !important;
+                line-height: 1.4 !important;
+            }
+            .container {
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                background: white !important;
+            }
+            .print-btn {
+                display: none !important;
+            }
+            .header {
+                background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+                color: white !important;
+                padding: 15px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .section {
+                break-inside: avoid !important;
+                margin-bottom: 15px !important;
+                background: white !important;
+                border: none !important;
+                padding: 10px !important;
+            }
+            .section h2 {
+                color: #1a1a2e !important;
+                font-size: 14px !important;
+                margin-bottom: 8px !important;
+            }
+            .metrics-grid {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+            }
+            .metric-card {
+                background: #f8f9fa !important;
+                border: 1px solid #ddd !important;
+                padding: 8px !important;
+                flex: 1 !important;
+                min-width: 120px !important;
+            }
+            .skills-container {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 4px !important;
+            }
+            .skill-badge {
+                background: #e9ecef !important;
+                color: #495057 !important;
+                border: 1px solid #ced4da !important;
+                padding: 2px 6px !important;
+                font-size: 10px !important;
+            }
+            .contact-info a {
+                color: #1a1a2e !important;
+                text-decoration: underline !important;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #1a365d;
+            color: #63b3ed;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+            border: 1px solid #2d3748;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #2d3748;
+            box-shadow: 0 0 20px rgba(99, 179, 237, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a5568;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1a365d, #2c5282, #3182ce);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="20" fill="rgba(255,255,255,0.05)">{ }</text></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .name {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 1.8em;
+            color: #63b3ed;
+            margin-bottom: 20px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title::before {
+            content: '⚡ ';
+            color: #ffd700;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            color: #cbd5e0;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item a {
+            color: #63b3ed;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #90cdf4;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            background: rgba(26, 32, 44, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #4a5568;
+            height: fit-content;
+        }
+
+        .section-title {
+            color: #63b3ed;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #2d3748;
+            padding-bottom: 10px;
+        }
+
+        .section-title::before {
+            content: '▶';
+            color: #ffd700;
+            font-size: 0.8em;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid #63b3ed;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: linear-gradient(135deg, #3182ce, #63b3ed);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 179, 237, 0.3);
+        }
+
+        /* Performance Metrics */
+        .metrics {
+            margin-bottom: 30px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .metric-label {
+            color: #cbd5e0;
+            font-size: 0.9em;
+        }
+
+        .metric-value {
+            color: #68d391;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* Right Content */
+        .content {
+            background: rgba(26, 32, 44, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #4a5568;
+        }
+
+        /* Summary */
+        .summary {
+            background: linear-gradient(135deg, #1a365d, #2c5282);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #63b3ed;
+            position: relative;
+        }
+
+        .summary::before {
+            content: '🚀';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5em;
+        }
+
+        .summary-text {
+            color: #e2e8f0;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        /* Experience */
+        .experience-item {
+            background: rgba(45, 55, 72, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            color: #63b3ed;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .duration {
+            background: linear-gradient(135deg, #38a169, #68d391);
+            color: #1a202c;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .highlights {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .highlights li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #cbd5e0;
+            line-height: 1.6;
+        }
+
+        .highlights li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+        }
+
+        /* Projects */
+        .project-item {
+            background: rgba(26, 54, 93, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #3182ce;
+        }
+
+        .project-name {
+            color: #63b3ed;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-description {
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-tech-item {
+            background: #2d3748;
+            color: #90cdf4;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            border: 1px solid #4a5568;
+        }
+
+        /* Architecture */
+        .architecture {
+            background: rgba(26, 54, 93, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #63b3ed;
+        }
+
+        .architecture-title {
+            color: #ffd700;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .architecture-title::before {
+            content: '🏗️';
+        }
+
+        .architecture-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .architecture-item {
+            background: #2d3748;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #4a5568;
+            transition: all 0.3s ease;
+        }
+
+        .architecture-item:hover {
+            background: #3182ce;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .name {
+                font-size: 2.5em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .back-link {
+                display: none;
+            }
+            
+            .container {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">← Back to Gallery</a>
+    
+    <div class="container">
+        <!-- Header -->
+                <div class="header">
+            <button class="print-btn" onclick="downloadPDF()" style="position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px;">� Download PDF</button>
+            <div class="header-content">
+                <div class="personal-info">
+                    <h1>{{ data.personal_info.name }}</h1>
+                    <p class="title">{{ data.personal_info.title }}</p>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> {{ data.personal_info.email }}</p>
+                    <p><i class="fas fa-phone"></i> {{ data.personal_info.phone }}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> {{ data.personal_info.location }}</p>
+                    <p><i class="fab fa-linkedin"></i> <a href="{{ data.personal_info.linkedin }}" target="_blank">LinkedIn</a></p>
+                    <p><i class="fab fa-github"></i> <a href="{{ data.personal_info.github }}" target="_blank">GitHub</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Tech Stack -->
+                <h3 class="section-title">Core Technologies</h3>
+                <div class="tech-stack">
+                    {% set all_skills = [] %}
+                    {% for category, skill_list in data.skills.items() %}
+                        {% for skill in skill_list %}
+                            {% set _ = all_skills.append(skill) %}
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    {% for skill in all_skills %}
+                    <span class="tech-item">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                <!-- Performance Metrics -->
+                <h3 class="section-title">Performance Metrics</h3>
+                <div class="metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">System Optimization</span>
+                        <span class="metric-value">80%+</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Product Innovation</span>
+                        <span class="metric-value">20%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">API Response Time</span>
+                        <span class="metric-value">&lt;200ms</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">System Uptime</span>
+                        <span class="metric-value">99.9%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">AI Integration</span>
+                        <span class="metric-value">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- System Architecture -->
+                <div class="architecture">
+                    <div class="architecture-title">System Architecture</div>
+                    <div class="architecture-list">
+                        <div class="architecture-item">Microservices</div>
+                        <div class="architecture-item">Event-Driven</div>
+                        <div class="architecture-item">Cloud-Native</div>
+                        <div class="architecture-item">AI/ML Pipeline</div>
+                        <div class="architecture-item">Distributed Systems</div>
+                        <div class="architecture-item">High Availability</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Summary -->
+                {% if data.summary %}
+                <div class="summary">
+                    <div class="summary-text">
+                        Senior Backend Engineer with 5+ years specializing in high-performance system optimization and AI-driven product development. Expert in architecting scalable microservices, implementing advanced caching strategies, and integrating machine learning pipelines. Proven track record of achieving 80%+ performance optimizations while driving 20% product innovation through AI integration. Passionate about building robust, efficient systems that serve millions of users with sub-200ms response times.
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Experience -->
+                {% if data.experience %}
+                <h3 class="section-title">Backend Engineering Experience</h3>
+                {% for exp in data.experience %}
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">{{ exp.title }}</div>
+                            <div class="company">{{ exp.company }}</div>
+                        </div>
+                        <div class="duration">{{ exp.duration }}</div>
+                    </div>
+                    <ul class="highlights">
+                    {% for highlight in exp.highlights %}
+                        <li>{{ highlight }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <!-- Projects -->
+                {% if data.projects %}
+                <h3 class="section-title">Backend Projects</h3>
+                {% for project in data.projects %}
+                <div class="project-item">
+                    <div class="project-name">{{ project.name }}</div>
+                    <div class="project-description">{{ project.description }}</div>
+                    <div class="project-tech">
+                        {% for tech in project.technologies %}
+                        <span class="project-tech-item">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadPDF() {
+            const printBtn = document.querySelector('.print-btn');
+            if (printBtn) printBtn.style.display = 'none';
+            
+            const loadingMsg = document.createElement('div');
+            loadingMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#1a1a2e;color:white;padding:20px;border-radius:10px;z-index:9999;font-size:16px;text-align:center;border:2px solid #0f3460;';
+            loadingMsg.innerHTML = '🚀 Generating Backend Resume PDF...<br><small>Optimizing for technical roles</small>';
+            document.body.appendChild(loadingMsg);
+            
+            const element = document.body;
+            const opt = {
+                margin: 0.5,
+                filename: '{{ data.personal_info.name.replace(" ", "_") }}_Backend_Engineer_Resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    allowTaint: false,
+                    backgroundColor: '#ffffff'
+                },
+                jsPDF: { 
+                    unit: 'in', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                loadingMsg.remove();
+                if (printBtn) printBtn.style.display = 'block';
+                
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#16a34a;color:white;padding:10px 15px;border-radius:5px;z-index:9999;font-size:14px;';
+                successMsg.innerHTML = '✅ Backend Resume PDF Downloaded!';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => successMsg.remove(), 3000);
+            });
+        }
+    </script>
+</body>
+</html>

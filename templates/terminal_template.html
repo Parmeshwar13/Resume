@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - Terminal Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+        
+        @media print {
+            @page {
+                margin: 0.5in;
+                size: A4;
+            }
+            
+            body {
+                background: #000000 !important;
+                color: #00ff00 !important;
+                font-family: 'Courier New', monospace !important;
+                font-size: 10px !important;
+                line-height: 1.3 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .matrix-rain {
+                display: none !important;
+            }
+            .container {
+                background: #000000 !important;
+                color: #00ff00 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+            }
+            .terminal-window {
+                background: #000000 !important;
+                border: 2px solid #00ff00 !important;
+                border-radius: 4px !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .terminal-header {
+                background: #1a1a1a !important;
+                color: #00ff00 !important;
+                border-bottom: 1px solid #00ff00 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .terminal-content {
+                background: #000000 !important;
+                color: #00ff00 !important;
+                padding: 10px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-btn {
+                display: none !important;
+            }
+            .command-line {
+                color: #00ff00 !important;
+                margin-bottom: 6px !important;
+                break-inside: avoid !important;
+            }
+            .prompt {
+                color: #00cc00 !important;
+                font-weight: bold !important;
+            }
+            .command {
+                color: #00ff00 !important;
+                font-weight: bold !important;
+            }
+            .output {
+                color: #00dd00 !important;
+                margin-left: 0 !important;
+                white-space: pre-wrap !important;
+            }
+            .ascii-art {
+                font-size: 8px !important;
+                line-height: 1.1 !important;
+                color: #00ff00 !important;
+                break-inside: avoid !important;
+                font-weight: bold !important;
+            }
+            .system-info {
+                color: #00ff00 !important;
+                font-size: 9px !important;
+            }
+            .cursor {
+                display: none !important;
+            }
+            .terminal-button {
+                background: #ff0000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .terminal-button.minimize {
+                background: #ffaa00 !important;
+            }
+            .terminal-button.maximize {
+                background: #00ff00 !important;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+            background: #000000;
+            color: #00ff00;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Terminal Window */
+        .terminal-window {
+            background: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 8px;
+            margin: 20px;
+            min-height: calc(100vh - 40px);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        /* Terminal Header */
+        .terminal-header {
+            background: #333;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #555;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .close { background: #ff5f56; }
+        .minimize { background: #ffbd2e; }
+        .maximize { background: #27ca3f; }
+
+        .terminal-title {
+            color: #ccc;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        /* Back Link */
+        .back-link {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: #00ff00;
+            color: #000;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1000;
+            border: 1px solid #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .back-link:hover {
+            background: #000;
+            color: #00ff00;
+        }
+
+        /* Terminal Content */
+        .terminal-content {
+            padding: 20px;
+            background: #000;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* Command Line */
+        .command-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .prompt {
+            color: #00ff00;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        .command {
+            color: #ffffff;
+            margin-right: 10px;
+        }
+
+        .cursor {
+            background: #00ff00;
+            color: #000;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Output Sections */
+        .output {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .section-header {
+            color: #00ffff;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            text-transform: uppercase;
+            border-bottom: 1px solid #00ffff;
+            padding-bottom: 5px;
+        }
+
+        .section-header::before {
+            content: "# ";
+            color: #ff6b6b;
+        }
+
+        /* Personal Info */
+        .info-line {
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        .info-key {
+            color: #ffeb3b;
+            min-width: 120px;
+            margin-right: 10px;
+        }
+
+        .info-value {
+            color: #ffffff;
+        }
+
+        .info-value a {
+            color: #00ffff;
+            text-decoration: underline;
+        }
+
+        .info-value a:hover {
+            color: #ffffff;
+        }
+
+        /* Skills */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-item {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 4px 8px;
+            border: 1px solid #ff6b6b;
+            font-size: 12px;
+        }
+
+        /* Experience */
+        .job-entry {
+            margin-bottom: 20px;
+            border-left: 2px solid #00ff00;
+            padding-left: 15px;
+        }
+
+        .job-header {
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .job-company {
+            color: #00ffff;
+            margin-left: 10px;
+        }
+
+        .job-duration {
+            color: #ff6b6b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .job-highlights {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .job-highlights li {
+            color: #ccc;
+            margin-bottom: 3px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .job-highlights li::before {
+            content: "→";
+            color: #00ff00;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Projects */
+        .project-entry {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #333;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        .project-name {
+            color: #ffeb3b;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .project-description {
+            color: #ccc;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 2px 6px;
+            border: 1px solid #00ffff;
+            font-size: 11px;
+        }
+
+        /* System Info */
+        .system-info {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+
+        .system-info-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .system-key {
+            color: #00ff00;
+        }
+
+        .system-value {
+            color: #ffffff;
+        }
+
+        /* ASCII Art */
+        .ascii-art {
+            color: #00ff00;
+            font-size: 10px;
+            line-height: 1;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        /* Terminal Animations */
+        .typing-animation {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3s steps(50, end);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Matrix Effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .terminal-window {
+                margin: 10px;
+                border-radius: 4px;
+            }
+            
+            .terminal-content {
+                padding: 15px;
+            }
+            
+            .info-line {
+                flex-direction: column;
+            }
+            
+            .info-key {
+                min-width: auto;
+                margin-bottom: 2px;
+            }
+            
+            .ascii-art {
+                font-size: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .terminal-window {
+                background: white;
+                border: 1px solid #000;
+                box-shadow: none;
+            }
+            
+            .terminal-header {
+                display: none;
+            }
+            
+            .back-link {
+                display: none;
+            }
+            
+            .matrix-bg {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <a href="/" class="back-link">[ESC] BACK</a>
+    
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <div class="terminal-button close"></div>
+                <div class="terminal-button minimize"></div>
+                <div class="terminal-button maximize"></div>
+            </div>
+            <div class="terminal-title">terminal_resume.sh - {{ data.personal_info.name }}</div>
+            <button class="print-btn" onclick="downloadPDF()" style="position: absolute; top: 8px; right: 20px; background: rgba(0,255,0,0.2); color: #00ff00; border: 1px solid #00ff00; padding: 4px 8px; border-radius: 2px; cursor: pointer; font-family: 'Courier New', monospace; font-size: 10px;">� DOWNLOAD</button>
+        </div>
+        
+        <div class="terminal-content">
+            <!-- Initial Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">cat /dev/resume</span>
+            </div>
+            
+            <!-- ASCII Art Header -->
+            <div class="ascii-art">
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  ____             _               _   ____                                   ║
+║ | __ )  __ _  ___| | _____ _ __  __| | |  _ \  _____   __                    ║
+║ |  _ \ / _` |/ __| |/ / _ \ '_ \/ _` | | | | |/ _ \ \ / /                    ║
+║ | |_) | (_| | (__|   <  __/ | | (_| | | |_| |  __/\ V /                     ║
+║ |____/ \__,_|\___|_|\_\___|_| |_\__,_| |____/ \___| \_/                     ║
+║                                                                              ║
+║                    >> TERMINAL LIFE - BACKEND ENGINEER <<                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+            </div>
+
+            <!-- System Information -->
+            <div class="system-info">
+                <div class="system-info-line">
+                    <span class="system-key">OS:</span>
+                    <span class="system-value">Backend_Dev_Life 5.0 LTS</span>
+                </div>
+                <div class="system-info-line">
+                    <span class="system-key">Kernel:</span>
+                    <span class="system-value">Python-Django-5.24.7</span>
+                </div>
+                <div class="system-info-line">
+                    <span class="system-key">Uptime:</span>
+                    <span class="system-value">5+ years in production</span>
+                </div>
+                <div class="system-info-line">
+                    <span class="system-key">Shell:</span>
+                    <span class="system-value">/bin/backend_engineering</span>
+                </div>
+                <div class="system-info-line">
+                    <span class="system-key">Performance:</span>
+                    <span class="system-value">99.9% uptime, <200ms response</span>
+                </div>
+            </div>
+
+            <!-- Personal Info Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">whoami --details</span>
+            </div>
+            
+            <div class="output">
+                <div class="info-line">
+                    <span class="info-key">name:</span>
+                    <span class="info-value">{{ data.personal_info.name }}</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">role:</span>
+                    <span class="info-value">Backend Engineer & System Architect</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">email:</span>
+                    <span class="info-value">{{ data.personal_info.email }}</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">phone:</span>
+                    <span class="info-value">{{ data.personal_info.phone }}</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">location:</span>
+                    <span class="info-value">{{ data.personal_info.location }}</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">linkedin:</span>
+                    <span class="info-value"><a href="{{ data.personal_info.linkedin }}" target="_blank">{{ data.personal_info.linkedin }}</a></span>
+                </div>
+                <div class="info-line">
+                    <span class="info-key">github:</span>
+                    <span class="info-value"><a href="{{ data.personal_info.github }}" target="_blank">{{ data.personal_info.github }}</a></span>
+                </div>
+            </div>
+
+            <!-- Summary Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">cat summary.txt</span>
+            </div>
+            
+            <div class="output">
+                <div style="color: #ccc; line-height: 1.8;">
+                Backend Engineer living in terminals, breathing APIs, and optimizing systems. 5+ years of turning coffee into scalable code. Expert in architecting microservices that survive production chaos. Passionate about clean code, efficient algorithms, and making databases cry tears of joy. When not debugging, probably automating something that could be done manually (but where's the fun in that?). Life motto: "It works on my machine" → "It works in production."
+                </div>
+            </div>
+
+            <!-- Skills Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">ls -la /usr/local/skills/</span>
+            </div>
+            
+            <div class="output">
+                <div style="color: #ccc; margin-bottom: 10px;">total 27 technologies found:</div>
+                <div class="skill-list">
+                    {% set all_skills = [] %}
+                    {% for category, skill_list in data.skills.items() %}
+                        {% for skill in skill_list %}
+                            {% set _ = all_skills.append(skill) %}
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    {% for skill in all_skills %}
+                    <span class="skill-item">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Experience Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">history --work-experience</span>
+            </div>
+            
+            <div class="output">
+                {% if data.experience %}
+                {% for exp in data.experience %}
+                <div class="job-entry">
+                    <div class="job-header">
+                        <div class="job-title">{{ exp.title }}</div>
+                        <div class="job-company">@ {{ exp.company }}</div>
+                        <div class="job-duration">[{{ exp.duration }}] {{ exp.location }}</div>
+                    </div>
+                    <ul class="job-highlights">
+                        {% for highlight in exp.highlights %}
+                        <li>{{ highlight }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- Projects Command -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">find ~/projects -name "*.awesome" -exec cat {} \;</span>
+            </div>
+            
+            <div class="output">
+                {% if data.projects %}
+                {% for project in data.projects %}
+                <div class="project-entry">
+                    <div class="project-name">[PROJECT] {{ project.name }}</div>
+                    <div class="project-description">{{ project.description }}</div>
+                    <div class="project-tech">
+                        {% for tech in project.technologies %}
+                        <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- System Status -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">systemctl status backend_engineer.service</span>
+            </div>
+            
+            <div class="output">
+                <div style="color: #00ff00;">● backend_engineer.service - Backend Engineering Service</div>
+                <div style="color: #ccc; margin-left: 20px;">
+                    Loaded: loaded (/etc/systemd/system/backend_engineer.service; enabled)<br>
+                    Active: <span style="color: #00ff00;">active (running)</span> since 2019-09-01; 5 years ago<br>
+                    Main PID: 1337 (python)<br>
+                    Memory: Optimized for performance<br>
+                    CGroup: /system.slice/backend_engineer.service<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ Database optimization: <span style="color: #00ff00;">ACTIVE</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ API development: <span style="color: #00ff00;">RUNNING</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ System architecture: <span style="color: #00ff00;">ONLINE</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Code debugging: <span style="color: #ffeb3b;">ALWAYS_ON</span>
+                </div>
+            </div>
+
+            <!-- Education -->
+            {% if data.education %}
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">cat /etc/education.conf</span>
+            </div>
+            
+            <div class="output">
+                {% for edu in data.education %}
+                <div style="color: #ccc; margin-bottom: 10px;">
+                    <div style="color: #ffeb3b;">{{ edu.degree }}</div>
+                    <div>Institution: {{ edu.institution }}</div>
+                    <div>Year: {{ edu.year }}</div>
+                    {% if edu.achievements %}
+                    <div style="margin-top: 5px;">Research & Projects:</div>
+                    {% for achievement in edu.achievements %}
+                    <div style="margin-left: 15px; color: #00ffff;">→ {{ achievement }}</div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- End of Terminal -->
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="command">echo "Resume completed. Ready for production!"</span>
+            </div>
+            
+            <div class="output">
+                <div style="color: #00ff00;">Resume completed. Ready for production!</div>
+            </div>
+
+            <div class="command-line">
+                <span class="prompt">buneshwar@dev:~$</span>
+                <span class="cursor">█</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        function createMatrixRain() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            document.querySelector('.matrix-bg').appendChild(canvas);
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            
+            const fontSize = 10;
+            const columns = canvas.width / fontSize;
+            
+            const drops = [];
+            for(let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#0F0';
+                ctx.font = fontSize + 'px monospace';
+                
+                for(let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+        
+        // Initialize matrix effect
+        createMatrixRain();
+        
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            document.querySelector('.matrix-bg').innerHTML = '';
+            createMatrixRain();
+        });
+        
+        // PDF Download functionality
+        function downloadPDF() {
+            const printBtn = document.querySelector('.print-btn');
+            if (printBtn) printBtn.style.display = 'none';
+            
+            const loadingMsg = document.createElement('div');
+            loadingMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;color:#00ff00;padding:20px;border-radius:10px;z-index:9999;font-size:16px;text-align:center;border:2px solid #00ff00;font-family:monospace;';
+            loadingMsg.innerHTML = '⚡ GENERATING_TERMINAL_RESUME.PDF...<br><small>COMPILING_HACKER_PROFILE</small>';
+            document.body.appendChild(loadingMsg);
+            
+            // Hide matrix rain during PDF generation
+            const matrixBg = document.querySelector('.matrix-bg');
+            if (matrixBg) matrixBg.style.display = 'none';
+            
+            const element = document.body;
+            const opt = {
+                margin: 0.5,
+                filename: '{{ data.personal_info.name.replace(" ", "_") }}_Terminal_Hacker_Resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    allowTaint: false,
+                    backgroundColor: '#000000'
+                },
+                jsPDF: { 
+                    unit: 'in', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                loadingMsg.remove();
+                if (printBtn) printBtn.style.display = 'block';
+                if (matrixBg) matrixBg.style.display = 'block';
+                
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#00ff00;color:#000;padding:10px 15px;border-radius:5px;z-index:9999;font-size:14px;font-family:monospace;font-weight:bold;';
+                successMsg.innerHTML = '✅ TERMINAL_RESUME.PDF_DOWNLOADED!';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => successMsg.remove(), 3000);
+            });
+        }
+    </script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>

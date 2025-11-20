@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - Timeline Resume</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: #8b5cf6;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: #8b5cf6;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .name {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .title {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            color: #8b5cf6;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #e84393, #ff7675);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background: #e84393;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #e84393;
+        }
+        
+        .timeline-date {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-title {
+            font-size: 1.3em;
+            color: #2d3436;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .timeline-company {
+            color: #e84393;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content {
+            color: #636e72;
+        }
+        
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .timeline-content li {
+            padding-left: 20px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .timeline-content li::before {
+            content: "→";
+            color: #e84393;
+            position: absolute;
+            left: 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            border-top: 4px solid #e84393;
+        }
+        
+        .skill-category h3 {
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, #e84393, #ff7675);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #e84393;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .project-name {
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .project-description {
+            color: #636e72;
+            margin-bottom: 15px;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .tech-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+        }
+        
+        @media (max-width: 768px) {
+            .container { margin: 10px; }
+            .header { padding: 25px 20px; }
+            .content { padding: 25px 20px; }
+            .name { font-size: 2em; }
+            .timeline { padding-left: 25px; }
+            .timeline-item::before { left: -32px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">← Back to Gallery</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="name">{{ data.personal_info.name }}</h1>
+            <div class="title">{{ data.personal_info.title }}</div>
+            <div class="contact-info">
+                {{ data.personal_info.email }} | {{ data.personal_info.phone }} | {{ data.personal_info.location }}
+            </div>
+        </div>
+        
+        <div class="content">
+            {% if data.summary %}
+            <div class="section">
+                <h2 class="section-title">Professional Journey</h2>
+                <p style="text-align: center; font-size: 1.1em; color: #636e72; line-height: 1.8;">{{ data.summary }}</p>
+            </div>
+            {% endif %}
+            
+            {% if data.experience %}
+            <div class="section">
+                <h2 class="section-title">Career Timeline</h2>
+                <div class="timeline">
+                    {% for exp in data.experience %}
+                    <div class="timeline-item">
+                        <div class="timeline-date">{{ exp.duration }}</div>
+                        <div class="timeline-title">{{ exp.title }}</div>
+                        <div class="timeline-company">{{ exp.company }} | {{ exp.location }}</div>
+                        <div class="timeline-content">
+                            {% if exp.highlights %}
+                            <ul>
+                                {% for highlight in exp.highlights %}
+                                <li>{{ highlight }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if data.skills %}
+            <div class="section">
+                <h2 class="section-title">Technical Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-tags">
+                        {% set all_skills = [] %}
+                        {% for category, skill_list in data.skills.items() %}
+                            {% for skill in skill_list %}
+                                {% set _ = all_skills.append(skill) %}
+                            {% endfor %}
+                        {% endfor %}
+                        
+                        {% for skill in all_skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if data.projects %}
+            <div class="section">
+                <h2 class="section-title">Key Projects</h2>
+                <div class="projects-grid">
+                    {% for project in data.projects %}
+                    <div class="project-card">
+                        <div class="project-name">{{ project.name }}</div>
+                        <div class="project-description">{{ project.description }}</div>
+                        {% if project.technologies %}
+                        <div class="project-tech">
+                            {% for tech in project.technologies %}
+                            <span class="tech-tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if data.education %}
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline">
+                    {% for edu in data.education %}
+                    <div class="timeline-item">
+                        <div class="timeline-date">{{ edu.year }}</div>
+                        <div class="timeline-title">{{ edu.degree }}</div>
+                        <div class="timeline-company">{{ edu.institution }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

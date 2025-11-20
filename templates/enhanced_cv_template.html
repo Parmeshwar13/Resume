@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.personal_info.name }} - Enhanced CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #666;
+            --border: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            z-index: 1000;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .print-btn:hover, .back-link:hover {
+            opacity: 0.9;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+        }
+
+        .two-column {
+            display: flex;
+            gap: 30px;
+        }
+
+        .left-column {
+            flex: 1.6;
+        }
+
+        .right-column {
+            flex: 1.4;
+        }
+
+        .job {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .company-duration {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2px 0;
+        }
+
+        .company {
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .duration {
+            font-size: 13px;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .location {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .skill-tag {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 5px 7px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+
+        .skill-tag:hover {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .summary p {
+            font-size: 14px;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        .education {
+            font-size: 14px;
+        }
+
+        .education-item {
+            margin-bottom: 15px;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .institution {
+            color: var(--primary);
+            font-weight: 500;
+            margin: 2px 0;
+        }
+
+        .achievements ul {
+            padding-left: 18px;
+        }
+
+        .achievements li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .achievements li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .projects {
+            margin-top: 15px;
+        }
+
+        .project-item {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .project-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .project-description {
+            font-size: 12px;
+            color: var(--gray);
+            margin: 2px 0;
+            line-height: 1.4;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-top: 4px;
+        }
+
+        .project-tech-tag {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .two-column {
+                flex-direction: column;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 4px;
+            }
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 0.5in 0.4in;
+                size: A4 portrait;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body { 
+                background: white !important;
+                font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+            }
+
+            .container { 
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 20px !important;
+            }
+
+            .back-link, .print-btn {
+                display: none !important;
+            }
+
+            /* Use screen font sizes - no overrides */
+
+            /* Use screen layout and fonts - no overrides */
+
+            /* Keep page break control but use screen styles for everything else */
+            .section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .job {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+
+        }
+    </style>
+    <script>
+        function printResume() {
+            document.title = '{{ data.personal_info.name }} - Enhanced CV';
+            window.print();
+        }
+
+        window.addEventListener('beforeprint', function() {
+            const printBtn = document.querySelector('.print-btn');
+            const backBtn = document.querySelector('.back-link');
+            if (printBtn) printBtn.style.display = 'none';
+            if (backBtn) backBtn.style.display = 'none';
+        });
+
+        window.addEventListener('afterprint', function() {
+            const printBtn = document.querySelector('.print-btn');
+            const backBtn = document.querySelector('.back-link');
+            if (printBtn) printBtn.style.display = 'block';
+            if (backBtn) backBtn.style.display = 'block';
+        });
+    </script>
+</head>
+<body>
+    <a href="/" class="back-link">← Back</a>
+    <button onclick="printResume()" class="print-btn">🖨️ Print</button>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>{{ data.personal_info.name }}</h1>
+            <div class="subtitle">{{ data.personal_info.title }}</div>
+            <div class="contact-info">
+                <a href="tel:{{ data.personal_info.phone }}">{{ data.personal_info.phone }}</a> •
+                <a href="mailto:{{ data.personal_info.email }}">{{ data.personal_info.email }}</a> •
+                {% if data.personal_info.linkedin %}<a href="{{ data.personal_info.linkedin }}" target="_blank">LinkedIn</a> •{% endif %}
+                {% if data.personal_info.github %}<a href="{{ data.personal_info.github }}" target="_blank">GitHub</a> •{% endif %}
+                {{ data.personal_info.location }}
+            </div>
+        </header>
+
+        <div class="two-column">
+            <!-- Left Column: Experience -->
+            <div class="left-column">
+                {% if data.experience %}
+                <!-- Experience -->
+                <div class="section">
+                    <div class="section-title">Experience</div>
+                    {% for exp in data.experience %}
+                    <div class="job">
+                        <div class="job-title">{{ exp.title }}</div>
+                        <div class="company-duration">
+                            <span class="company">{{ exp.company }}</span>
+                            <span class="duration">{{ exp.duration }} • {{ exp.location }}</span>
+                        </div>
+                        {% if exp.highlights %}
+                        <ul>
+                            {% for highlight in exp.highlights %}
+                            <li>{{ highlight }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Column: Summary, Skills, Education, Achievements -->
+            <div class="right-column">
+                {% if data.summary %}
+                <!-- Summary -->
+                <div class="section">
+                    <div class="section-title">Summary</div>
+                    <div class="summary">
+                        <p>{{ data.summary }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.skills %}
+                <!-- Skills -->
+                <div class="section">
+                    <div class="section-title">Skills</div>
+                    <div class="skills-grid">
+                        {% set all_skills = [] %}
+                        {% for category, skill_list in data.skills.items() %}
+                            {% for skill in skill_list %}
+                                {% set _ = all_skills.append(skill) %}
+                            {% endfor %}
+                        {% endfor %}
+                        {% for skill in all_skills %}
+                        <div class="skill-tag">{{ skill }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.projects %}
+                <!-- Key Projects -->
+                <div class="section">
+                    <div class="section-title">Key Projects</div>
+                    <div class="projects">
+                        {% for project in data.projects %}
+                        <div class="project-item">
+                            <div class="project-name">{{ project.name }}</div>
+                            <div class="project-description">{{ project.description }}</div>
+                            {% if project.technologies %}
+                            <div class="project-tech">
+                                {% for tech in project.technologies %}
+                                <span class="project-tech-tag">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.education %}
+                <!-- Education -->
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    {% for edu in data.education %}
+                    <div class="education-item">
+                        <div class="degree">{{ edu.degree }}</div>
+                        <div class="institution">{{ edu.institution }}</div>
+                        <div class="duration">{{ edu.year }} • {{ edu.location }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if data.education and data.education[0].achievements %}
+                <!-- Key Achievements -->
+                <div class="section">
+                    <div class="section-title">Key Achievements</div>
+                    <div class="achievements">
+                        <ul>
+                            {% for achievement in data.education[0].achievements %}
+                            <li>{{ achievement }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+
+    </div>
+</body>
+</html>
